@@ -343,17 +343,18 @@ header .primary-link{margin:24px 0 0}
 #how .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s;padding:0;margin:0}
 #how .step{position:relative;padding:58px 18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);min-width:0}
 #how .step::before{counter-increment:s;content:"0" counter(s);position:absolute;left:18px;top:17px;width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:white;font-size:12px;font-weight:700}
-#how .step:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:20px;width:21px;text-align:center;color:var(--accent);font-size:16px;font-weight:650}
-#how .step h3{font-size:16px;line-height:1.5;margin:0 0 8px}
+#how .step:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;width:20px;height:20px;display:grid;place-items:center;transform:translateY(-50%);color:var(--accent);font-size:16px;font-weight:650;line-height:1}
+#how .step h3{font-size:16px;line-height:1.5;margin:0 0 8px;word-break:keep-all;text-wrap:balance}
 #how .step p,.contributions dd,.closing-copy p{margin:0;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
 #how .step p,.contributions dd{font-size:14px;line-height:1.75}
+#how .step p{text-wrap:pretty}
 .contributions{margin:0;border-top:1px solid var(--line)}
 .contributions>div{display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:24px;row-gap:5px;padding:17px 0;border-bottom:1px solid var(--line)}
 .contributions dt{font-size:16px;font-weight:700;line-height:1.55;word-break:keep-all}
 #end .closing-copy{max-width:680px}
 .closing-copy p{font-size:17px;line-height:1.75;text-wrap:pretty}
 .closing-copy p+p{margin-top:7px}
-@media(max-width:1050px) and (min-width:701px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}#how .step:nth-child(2)::after{display:none}}
+@media(max-width:1050px) and (min-width:701px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}#how .step:not(:last-child)::after{display:none}}
 @media(max-width:700px){
   #how .steps{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
   #how .step{padding:14px 0 14px 42px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
@@ -504,7 +505,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
       </li>
       <li class="step">
         <h3>자동화 범위 결정</h3>
-        <p>AI에 맡길 작업과 사람이 판단할 부분을 나눕니다. 금액 계산처럼 기준이 정해진 작업은 코드로 처리합니다.</p>
+        <p>AI에 맡길 작업과 사람이 판단할 일을 나눕니다. 정해진 규칙에 따른 계산은 코드로 처리합니다.</p>
       </li>
       <li class="step">
         <h3>구현과 검토</h3>
@@ -512,7 +513,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
       </li>
       <li class="step">
         <h3>사용과 개선</h3>
-        <p>도구를 실제로 사용하거나 담당자에게 전달한 뒤, 발견한 오류를 고치고 피드백을 반영합니다.</p>
+        <p>도구를 사용하거나 납품한 뒤, 발견한 오류를 고치고 사용자 피드백을 반영합니다.</p>
       </li>
     </ol>
   </div>
