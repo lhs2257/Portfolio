@@ -344,7 +344,7 @@
 header{background:linear-gradient(135deg,#f5f8ff 0%,#fff 68%);padding:78px 0 64px}
 header h1{font-size:clamp(30px,3.5vw,46px);line-height:1.35;letter-spacing:-1.5px;word-break:keep-all}
 .hero{grid-template-columns:minmax(0,1fr) 230px}.photo{width:220px;height:250px;border-radius:24px}
-.projbar{display:block;position:static}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.projbar{display:block;position:static}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
 .tabs button{white-space:normal;text-align:left;padding:16px 12px;border-radius:12px;min-width:0;line-height:1.45;display:flex;flex-direction:column;gap:6px}
 .tabs small{font-size:11px;font-weight:400}.tab-number{font-size:11px;opacity:.75}.tabs b{font-size:14px}.ctrl{justify-content:flex-end;margin:14px 0}
 .track{display:block!important;transform:none!important}.proj[hidden],.gal-slide[hidden]{display:none!important}.carousel{height:auto!important;overflow:visible}
@@ -381,7 +381,6 @@ header h1{font-size:clamp(29px,3vw,42px)}.lead{margin-bottom:20px!important}
 .ability-grid,.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ability-item,.extra-card{border:1px solid var(--line);border-radius:14px;padding:26px;min-width:0;background:white}
 .ability-item h3,.extra-card h3{font-size:18px;line-height:1.5;margin:0 0 12px}.ability-item p,.extra-card p{font-size:14px;line-height:1.8;color:var(--ink-soft)}
-.extra-code-link{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .mini-meta{display:block;font-size:12px;color:#65738a;line-height:1.7;margin-top:18px}
 .more-motion-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:32px 0 12px}.more-motion-head p{font-size:14px;color:var(--ink-soft)}
 .motion-toggle{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;color:#40516c}
@@ -497,15 +496,70 @@ nav .wrap>a:first-of-type{margin-top:10px}}
   <div class="wrap wide">
     <div class="rise stag">SELECTED WORK</div>
     <h2>핵심 프로젝트
-      <span class="sub">고객 업무를 지원한 납품, 개인 서비스 출시, 팀 개발과 AI 설계를 보여 주는 세 프로젝트입니다.</span>
+      <span class="sub">공공 API 장애에 대비한 관광 앱과 견적 오류를 검증한 외주 매칭 플랫폼을 먼저 소개합니다.</span>
     </h2>
 
     <div class="projbar">
-      <div class="tabs" id="tabs" role="tablist" aria-label="핵심 프로젝트 선택"><button type="button" role="tab" id="tab-0" aria-controls="project-0" aria-selected="true"><span class="tab-number">01</span><b>채용 서류 검토</b><small>실제 납품 · 업무 자동화</small></button><button type="button" role="tab" id="tab-1" aria-controls="project-1" aria-selected="false"><span class="tab-number">02</span><b>디지털 명함</b><small>단독 출시 · 오류 해결</small></button><button type="button" role="tab" id="tab-2" aria-controls="project-2" aria-selected="false"><span class="tab-number">03</span><b>AI 견적</b><small>팀 개발 · 계산 검증</small></button></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="핵심 프로젝트 선택">
+        <button type="button" role="tab" id="tab-3" aria-controls="project-3" aria-selected="true"><span class="tab-number">01</span><b>관광정보 Android 앱</b><small>팀 개발 · 외부 API 장애 대비</small></button>
+        <button type="button" role="tab" id="tab-2" aria-controls="project-2" aria-selected="false"><span class="tab-number">02</span><b>외주 매칭·AI 견적</b><small>팀 개발 · 계산 검증</small></button>
+        <button type="button" role="tab" id="tab-0" aria-controls="project-0" aria-selected="false"><span class="tab-number">03</span><b>채용 서류 검토</b><small>실제 납품 · 업무 자동화</small></button>
+        <button type="button" role="tab" id="tab-1" aria-controls="project-1" aria-selected="false"><span class="tab-number">04</span><b>디지털 명함</b><small>단독 출시 · 오류 해결</small></button>
+      </div>
       </div>
 
     <div class="carousel" id="carousel">
-      <div class="track" id="track"><article class="rise proj" id="project-0" role="tabpanel" aria-labelledby="tab-0">
+      <div class="track" id="track">
+      <article class="rise proj" id="project-3" role="tabpanel" aria-labelledby="tab-3">
+        <div class="proj-head">
+          <div class="proj-top">
+            <span class="badge">공모전 · 2인 팀 개발</span>
+            <h3>공공데이터 기반 맞춤형 관광정보 Android 앱 개발</h3>
+            <div class="project-heading-link"><a href="https://github.com/3S-CREW/Chaining" target="_blank" rel="noopener noreferrer">GitHub 코드 보기 ↗</a></div>
+            <span class="period">2025.04 ~ 2025.11 · 8개월</span>
+          </div>
+          <p>여행 지역을 선택해 동행 모집글을 작성하거나 찾을 수 있는 여행·문화 교류 앱</p>
+        </div>
+        <div class="proj-split">
+          <div class="flow-panel">
+            <h4>앱이 여행 지역 목록을 불러오는 방식</h4>
+            <ol>
+              <li><strong>기기의 Room DB 조회</strong><span>저장된 지역명과 지역 코드를 먼저 확인</span></li>
+              <li><strong>목록이 비어 있을 때만 공공 API 호출</strong><span>처음 받은 결과를 기기에 저장</span></li>
+              <li><strong>모집글 작성과 지역별 필터에서 목록 사용</strong><span>저장된 목록이 있는 사용자는 API 응답 없이도 지역 선택 가능</span></li>
+            </ol>
+          </div>
+          <div class="proj-body">
+            <div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>서비스 기획·UI/UX 디자인 및 Android 앱 개발</li><li>관광정보 API 연동, 모집글 작성과 지역별 필터 구현</li></ul></div></div>
+            <div class="row"><div class="k">기술 스택</div><div class="v">Kotlin · Room DB · Firebase · Open API · Figma</div></div>
+            <div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>응답을 처리하는 동안 화면 반응이 느려지고, 공공 API가 멈추면 지역 목록 조회도 막힐 수 있었음</li></ul></div></div>
+            <div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>공공 API 조회와 응답 처리를 비동기로 실행</li><li>지역 목록을 기기에 저장하자고 제안했고, 회의 후 팀원이 Room DB로 저장·조회 로직을 구현</li></ul></div></div>
+            <div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>국가정보자원관리원 화재로 공공 API 접근이 제한됐을 때도, 기기에 저장된 지역 정보 조회 기능 유지</li></ul></div></div>
+          </div>
+        </div>
+        <div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div>
+      </article>
+      <article class="rise proj" id="project-2" role="tabpanel" aria-labelledby="tab-2">
+      <div class="proj-head">
+        <div class="proj-top">
+          <span class="badge">팀 프로젝트 · 6인 · 실서비스 배포</span>
+          <h3>외주 매칭 플랫폼의 견적 기능 개발</h3>
+          <div class="project-heading-link"><a href="https://hi5.dbco.kr" target="_blank" rel="noopener noreferrer">서비스 보기 ↗</a></div><span class="period">2026.08.11 ~ 2026.09.14 · 5주간</span>
+        </div>
+        <p>프로젝트 설명을 분석해 필요한 기능과 예상 개발 기간·금액을 제시하는 견적 기능</p>
+      </div>
+      <div class="proj-split">
+      <div class="gal" data-gal>
+        <div class="gal-view"><div class="gal-track">
+          <figure class="gal-slide"><img src="unified/assets/ec8162fa64b0f45b.jpg" alt="AI 단가 분석 결과"><figcaption>기능별 예상 기간과 서버에서 계산한 금액·총액 표시</figcaption></figure>
+          <figure class="gal-slide"><img src="unified/assets/d3a0222141f5216b.jpg" alt="AI 단가 분석 입력"><figcaption>프로젝트 설명 입력 및 분석 결과를 등록 예산으로 연결</figcaption></figure>
+          <figure class="gal-slide"><img src="unified/assets/9fc52a7a78c1ef43.jpg" alt="프로젝트 상세"><figcaption>등록된 프로젝트의 요구사항·모집 일정·예산 확인</figcaption></figure>
+          <figure class="gal-slide"><img src="unified/assets/e412cf95b5e60ba5.jpg" alt="서비스 첫 화면"><figcaption>프로젝트 탐색과 AI 견적 분석으로 이동하는 첫 화면</figcaption></figure>
+        </div></div>
+        <div class="gallery-progress" aria-label="이미지 선택"></div>
+      </div>
+      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>6인 팀에서 프로젝트 등록과 AI 견적 기능의 기획·디자인·개발 담당</li><li>견적 입력·결과 화면, 등록 예산 반영과 서버 계산 로직 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Node.js · Express</li><li>PostgreSQL · OpenAI API · Jest</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>QA에서 250만 원으로 계산된 항목 5개의 총액도 250만 원으로 표시</li><li>견적 결과가 프로젝트 등록 예산에 연결되어 계산 오류가 등록 정보에도 영향</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>AI는 필요한 기능·예상 기간·난도 추정에 활용</li><li>서버가 추정값을 검증하고, 작업 주 수·주당 기준 금액·난도 계수로 항목별 비용을 계산해 합산</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>같은 QA 응답을 재검증해 총액 1,250만 원 확인. 금액 산정·입력값 검증 Jest 테스트 20건 통과</li><li>계산 결과 검증 후 서비스 배포</li></ul></div></div><div class="row"><div class="k">소스 코드</div><div class="v"><ul class="project-points"><li><a href="https://github.com/modestmind/hi5_frontend" target="_blank" rel="noopener noreferrer">프론트엔드 GitHub</a> · <a href="https://github.com/modestmind/hi5_backend" target="_blank" rel="noopener noreferrer">백엔드 GitHub</a> (접근 권한 필요)</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
+      <article class="rise proj" id="project-0" role="tabpanel" aria-labelledby="tab-0">
       <div class="proj-head">
         <div class="proj-top">
           <span class="badge">외주 납품 · 5인 팀 프로젝트</span>
@@ -523,7 +577,8 @@ nav .wrap>a:first-of-type{margin-top:10px}}
         </div></div>
         <div class="gallery-progress" aria-label="이미지 선택"></div>
       </div>
-      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>5인 팀에서 Gemini Flash API 연동과 검증 지침 관리 담당</li><li>자기소개서 일괄 처리 및 Excel 결과 생성 기능 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Supabase · Gemini Flash</li></ul></div></div><div class="row"><div class="k">설계 과제</div><div class="v"><ul class="project-points"><li>공고·기관마다 다른 블라인드 위반 및 불성실 작성 기준 반영</li><li>담당자가 AI 탐지 근거를 확인하고 최종 판단할 수 있는 처리 방식 필요</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>검증 지침 10종의 활성화 여부와 내용을 관리하는 기능 구현</li><li>AI는 의심 문장과 근거를 제시하고, 최종 판단은 담당자가 수행하도록 역할 구분</li></ul></div></div><div class="row"><div class="k">결과</div><div class="v"><ul class="project-points"><li>채용 대행사에 납품되어 채용 공고의 서류 검토에 사용</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article><article class="rise proj" id="project-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>5인 팀에서 Gemini Flash API 연동과 검증 지침 관리 담당</li><li>자기소개서 일괄 처리 및 Excel 결과 생성 기능 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Supabase · Gemini Flash</li></ul></div></div><div class="row"><div class="k">설계 과제</div><div class="v"><ul class="project-points"><li>공고·기관마다 다른 블라인드 위반 및 불성실 작성 기준 반영</li><li>담당자가 AI 탐지 근거를 확인하고 최종 판단할 수 있는 처리 방식 필요</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>검증 지침 10종의 활성화 여부와 내용을 관리하는 기능 구현</li><li>AI는 의심 문장과 근거를 제시하고, 최종 판단은 담당자가 수행하도록 역할 구분</li></ul></div></div><div class="row"><div class="k">결과</div><div class="v"><ul class="project-points"><li>채용 대행사에 납품되어 채용 공고의 서류 검토에 사용</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
+      <article class="rise proj" id="project-1" role="tabpanel" aria-labelledby="tab-1">
       <div class="proj-head">
         <div class="proj-top">
           <span class="badge">운영 중</span>
@@ -543,26 +598,8 @@ nav .wrap>a:first-of-type{margin-top:10px}}
         </div></div>
         <div class="gallery-progress" aria-label="이미지 선택"></div>
       </div>
-      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>기획·디자인부터 개발·테스트·배포까지 단독 수행</li><li>명함 정보 추출, 이미지 전처리와 보관 기능 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>Python · FastAPI · GPT-4o-mini</li><li>Docker · Railway로 서버 배포</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>iOS 이미지 방향 정보 유실과 경계 검출 실패로 명함 인식 오류 발생</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>방향 보정을 경계 검출보다 먼저 수행하도록 처리 순서 변경</li><li>자동 경계 검출 실패 시 네 꼭짓점을 직접 지정하는 방식 제공</li><li>이미지 보정 실패 시 원본으로 인식을 이어가는 대체 경로 구현</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>iOS·안드로이드에서 동작 확인 후 토스 미니앱 출시</li><li>배포 첫 달 66명 이용</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article><article class="rise proj" id="project-2" role="tabpanel" aria-labelledby="tab-2">
-      <div class="proj-head">
-        <div class="proj-top">
-          <span class="badge">팀 프로젝트 · 6인 · 실서비스 배포</span>
-          <h3>외주 매칭 플랫폼의 견적 기능 개발</h3>
-          <div class="project-heading-link"><a href="https://hi5.dbco.kr" target="_blank" rel="noopener noreferrer">서비스 보기 ↗</a></div><span class="period">2026.08.11 ~ 2026.09.14 · 5주간</span>
-        </div>
-        <p>프로젝트 설명을 분석해 필요한 기능과 예상 개발 기간·금액을 제시하는 견적 기능</p>
-      </div>
-      <div class="proj-split">
-      <div class="gal" data-gal>
-        <div class="gal-view"><div class="gal-track">
-          <figure class="gal-slide"><img src="unified/assets/ec8162fa64b0f45b.jpg" alt="AI 단가 분석 결과"><figcaption>기능별 예상 기간과 서버에서 계산한 금액·총액 표시</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/d3a0222141f5216b.jpg" alt="AI 단가 분석 입력"><figcaption>프로젝트 설명 입력 및 분석 결과를 등록 예산으로 연결</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/9fc52a7a78c1ef43.jpg" alt="프로젝트 상세"><figcaption>등록된 프로젝트의 요구사항·모집 일정·예산 확인</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/e412cf95b5e60ba5.jpg" alt="서비스 첫 화면"><figcaption>프로젝트 탐색과 AI 견적 분석으로 이동하는 첫 화면</figcaption></figure>
-        </div></div>
-        <div class="gallery-progress" aria-label="이미지 선택"></div>
-      </div>
-      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>6인 팀에서 견적 기능의 기획·디자인·개발 담당</li><li>입력·결과 화면과 서버의 분석·계산 로직 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Node.js · Express</li><li>PostgreSQL · Prisma · OpenAI API</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>AI가 기능별 비용과 총액을 각각 생성해 합계 불일치 발생</li><li>견적 결과가 프로젝트 등록 예산에 연결되어 계산 오류가 등록 정보에도 영향</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>AI는 필요한 기능·예상 기간·난도 추정에 활용</li><li>서버에서 정해진 규칙으로 항목별 비용을 계산하고 총액 합산</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>금액 산정·입력값 검증 Jest 테스트 20건 통과</li><li>계산 결과 검증 후 서비스 배포</li></ul></div></div><div class="row"><div class="k">소스 코드</div><div class="v"><ul class="project-points"><li><a href="https://github.com/modestmind/hi5_frontend" target="_blank" rel="noopener noreferrer">프론트엔드 GitHub</a> · <a href="https://github.com/modestmind/hi5_backend" target="_blank" rel="noopener noreferrer">백엔드 GitHub</a> (접근 권한 필요)</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article></div><!-- /track -->
+      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>기획·디자인부터 개발·테스트·배포까지 단독 수행</li><li>명함 정보 추출, 이미지 전처리와 보관 기능 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>Python · FastAPI · GPT-4o-mini</li><li>Docker · Railway로 서버 배포</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>iOS 이미지 방향 정보 유실과 경계 검출 실패로 명함 인식 오류 발생</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>방향 보정을 경계 검출보다 먼저 수행하도록 처리 순서 변경</li><li>자동 경계 검출 실패 시 네 꼭짓점을 직접 지정하는 방식 제공</li><li>이미지 보정 실패 시 원본으로 인식을 이어가는 대체 경로 구현</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>iOS·안드로이드에서 동작 확인 후 토스 미니앱 출시</li><li>배포 첫 달 66명 이용</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
+      </div><!-- /track -->
     </div><!-- /carousel -->
 
 
@@ -576,7 +613,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
 <section id="ability"><div class="wrap"><div class="stag">WHAT I BRING</div><h2>기여할 수 있는 역량</h2><div class="ability-grid"><article class="ability-item"><span class="eyebrow">01</span><h3>웹 기능 구현</h3><ul class="copy-points"><li>외주 매칭 플랫폼의 입력 화면·서버 계산·데이터 저장 구현</li><li>화면 요구사항과 서버 처리 조건을 함께 고려한 기능 개발</li></ul></article><article class="ability-item"><span class="eyebrow">02</span><h3>AI를 활용한 업무 개선</h3><ul class="copy-points"><li>채용 검토 기준을 AI 분석에 반영하고 이력서 검색을 질문 생성에 연결</li><li>사용 목적에 맞는 정보와 처리 흐름 설계</li></ul></article><article class="ability-item"><span class="eyebrow">03</span><h3>서비스 검증과 운영 개선</h3><ul class="copy-points"><li>명함 인식 오류 해결과 근태 기록의 오류·누락 검증</li><li>이용 환경과 업무 기준을 확인해 수정 후 결과 검증</li></ul></article></div></div></section>
 
 <!-- ============ 그 외 ============ -->
-<section id="more"><div class="wrap"><div class="stag">OTHER WORK</div><h2>그 외 프로젝트</h2><div class="featured-grid"><article class="extra-card" id="interview"><h3>이력서 검색 기반 AI 면접 연습</h3><ul class="copy-points"><li>이력서 분할·임베딩·벡터 검색을 질문 생성에 연결한 RAG 구현</li><li>음성 답변과 후속 질문이 이어지는 서비스로 완성해 해커톤 출품</li></ul><span class="mini-meta">Next.js · LangChain · OpenAI API · Whisper · 2026.01 ~ 02</span></article><article class="extra-card" id="attendance"><h3>사내 근태 관리 시스템</h3><ul class="copy-points"><li>임직원 9명이 사용하는 2인 개발 프로젝트에서 출퇴근·연차 관리 기능 담당</li><li>정책 적용 시점에 따라 판정 로직을 수정하고, SQL로 기록의 오류·누락 검증</li></ul><span class="mini-meta">Next.js · TypeScript · Supabase · PostgreSQL · 2025.11 ~ 2026.03</span></article><article class="extra-card"><h3>콘텐츠 수집·AI 대본 생성 도구</h3><ul class="copy-points"><li>다섯 출처의 콘텐츠 소재 수집</li><li>AI 번역·대본 생성·업로드 예약을 연결해 채널 운영에 활용</li></ul><span class="mini-meta">Python · 2026.04 ~ 05</span></article><article class="extra-card" id="chaining"><h3>공공데이터 기반 관광정보 Android 앱</h3><ul class="copy-points"><li>관광정보 API를 연동하고 모집글 작성 화면과 지역별 필터 개발</li><li>지역 목록 저장 방식을 제안하고 동료와 논의해 Room DB 적용</li></ul><span class="mini-meta">Kotlin · Room DB · 공모전 · 2025.04 ~ 11</span><a class="extra-code-link" href="https://github.com/3S-CREW/Chaining" target="_blank" rel="noopener noreferrer">GitHub 코드 보기 ↗</a></article></div><div class="more-motion-head"><p>추가 개발 경험</p><button class="motion-toggle" type="button" aria-pressed="false" aria-label="자동 이동 일시정지" title="일시정지"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button></div><div class="marquee" tabindex="0" aria-label="추가 개발 경험. 마우스를 올리거나 선택하면 자동 이동이 멈춥니다."><div class="marquee-track"><div class="marquee-group"><article class="mini-card"><h3>아동 그림 기반 심리검사 앱</h3><ul class="copy-points"><li>팀원들과 객체 탐지 모델 학습 분담</li><li>분석 결과 확인을 위한 앱 개발과 서버 연동 담당</li></ul><span class="mini-meta">Flutter · YOLOv8 · 캡스톤 · 2025.09 ~ 12</span></article><article class="mini-card"><h3>위스키 테이스팅 노트 공유 서비스</h3><ul class="copy-points"><li>화면·서버·DB 연동</li><li>인증 기능 구현 및 서비스 배포</li></ul><span class="mini-meta">React · Node.js · 2026.04 ~ 06</span></article><article class="mini-card"><h3>영단어 게임 · 간편 정산 앱</h3><ul class="copy-points"><li>개인 개발 챌린지 참여</li><li>영단어 게임·총무용 정산 앱 개발 및 배포</li></ul><span class="mini-meta">개인 개발 챌린지 · 2026.03 ~ 06</span></article><article class="mini-card"><h3>숏폼 소개 상품 모음 웹</h3><ul class="copy-points"><li>수집한 상품 정보를 조회하는 반응형 웹 구현</li></ul><span class="mini-meta">Next.js · 2026</span></article><article class="mini-card"><h3>기업 웹사이트 개선 기획·디자인</h3><ul class="copy-points"><li>4인 팀장으로 웹사이트 개선안 기획·디자인</li><li>개선안 발표</li></ul><span class="mini-meta">Figma · 코드잇 실무 프로젝트 · 2026</span></article><article class="mini-card"><h3>병사 휴가 관리 시스템</h3><ul class="copy-points"><li>프로그램 설치 제한 환경에서 Excel 매크로 활용</li><li>잔여 휴가 계산 자동화 및 전 부대원 사용</li></ul><span class="mini-meta">Excel Macro · 2021 ~ 2022 (군 복무 중)</span></article></div></div></div></div></section>
+<section id="more"><div class="wrap"><div class="stag">OTHER WORK</div><h2>그 외 프로젝트</h2><div class="featured-grid"><article class="extra-card" id="interview"><h3>이력서 검색 기반 AI 면접 연습</h3><ul class="copy-points"><li>이력서 분할·임베딩·벡터 검색을 질문 생성에 연결한 RAG 구현</li><li>음성 답변과 후속 질문이 이어지는 서비스로 완성해 해커톤 출품</li></ul><span class="mini-meta">Next.js · LangChain · OpenAI API · Whisper · 2026.01 ~ 02</span></article><article class="extra-card" id="attendance"><h3>사내 근태 관리 시스템</h3><ul class="copy-points"><li>임직원 9명이 사용하는 2인 개발 프로젝트에서 출퇴근·연차 관리 기능 담당</li><li>정책 적용 시점에 따라 판정 로직을 수정하고, SQL로 기록의 오류·누락 검증</li></ul><span class="mini-meta">Next.js · TypeScript · Supabase · PostgreSQL · 2025.11 ~ 2026.03</span></article><article class="extra-card"><h3>콘텐츠 수집·AI 대본 생성 도구</h3><ul class="copy-points"><li>다섯 출처의 콘텐츠 소재 수집</li><li>AI 번역·대본 생성·업로드 예약을 연결해 채널 운영에 활용</li></ul><span class="mini-meta">Python · 2026.04 ~ 05</span></article></div><div class="more-motion-head"><p>추가 개발 경험</p><button class="motion-toggle" type="button" aria-pressed="false" aria-label="자동 이동 일시정지" title="일시정지"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button></div><div class="marquee" tabindex="0" aria-label="추가 개발 경험. 마우스를 올리거나 선택하면 자동 이동이 멈춥니다."><div class="marquee-track"><div class="marquee-group"><article class="mini-card"><h3>아동 그림 기반 심리검사 앱</h3><ul class="copy-points"><li>팀원들과 객체 탐지 모델 학습 분담</li><li>분석 결과 확인을 위한 앱 개발과 서버 연동 담당</li></ul><span class="mini-meta">Flutter · YOLOv8 · 캡스톤 · 2025.09 ~ 12</span></article><article class="mini-card"><h3>위스키 테이스팅 노트 공유 서비스</h3><ul class="copy-points"><li>화면·서버·DB 연동</li><li>인증 기능 구현 및 서비스 배포</li></ul><span class="mini-meta">React · Node.js · 2026.04 ~ 06</span></article><article class="mini-card"><h3>영단어 게임 · 간편 정산 앱</h3><ul class="copy-points"><li>개인 개발 챌린지 참여</li><li>영단어 게임·총무용 정산 앱 개발 및 배포</li></ul><span class="mini-meta">개인 개발 챌린지 · 2026.03 ~ 06</span></article><article class="mini-card"><h3>숏폼 소개 상품 모음 웹</h3><ul class="copy-points"><li>수집한 상품 정보를 조회하는 반응형 웹 구현</li></ul><span class="mini-meta">Next.js · 2026</span></article><article class="mini-card"><h3>기업 웹사이트 개선 기획·디자인</h3><ul class="copy-points"><li>4인 팀장으로 웹사이트 개선안 기획·디자인</li><li>개선안 발표</li></ul><span class="mini-meta">Figma · 코드잇 실무 프로젝트 · 2026</span></article><article class="mini-card"><h3>병사 휴가 관리 시스템</h3><ul class="copy-points"><li>프로그램 설치 제한 환경에서 Excel 매크로 활용</li><li>잔여 휴가 계산 자동화 및 전 부대원 사용</li></ul><span class="mini-meta">Excel Macro · 2021 ~ 2022 (군 복무 중)</span></article></div></div></div></div></section>
 
 <!-- ============ 마무리 ============ -->
 <section id="end"><div class="wrap"><div class="stag">CLOSING</div><h2>마무리</h2><div class="close"><p>사용자의 불편을 이해하고, 믿고 이용할 수 있는 서비스로 완성하는 개발자 이호섭입니다.</p><ul class="copy-points"><li>사용 목적에 맞는 기능 구현과 결과 검증</li><li>새로운 기술의 실제 적용과 지속적인 서비스 개선</li></ul></div></div></section>
@@ -590,7 +627,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
 <script>(()=>{
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const panels=[...document.querySelectorAll('#track>.proj')],tabs=[...document.querySelectorAll('#tabs button')];
-let current=0,printing=false;const slugs=['recruitment','cardy','estimate'];
+let current=0,printing=false;const slugs=['chaining','estimate','recruitment','cardy'];
 function go(n,update=true){current=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>{p.hidden=i!==current;p.inert=i!==current});tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===current);t.tabIndex=i===current?0:-1});if(update)history.replaceState(null,'','#'+slugs[current])}
 tabs.forEach((t,i)=>{t.onclick=()=>go(i);t.onkeydown=e=>{let n=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();go(n);tabs[n].focus()}});
 function fromHash(){let n=slugs.indexOf(location.hash.slice(1));if(n>=0){go(n,false);document.querySelector('#work').scrollIntoView()}else go(current,false)}fromHash();window.addEventListener('hashchange',fromHash);
