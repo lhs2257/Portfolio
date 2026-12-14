@@ -408,6 +408,9 @@ nav .wrap>a{display:none;width:100%;padding:12px 0}nav.open .wrap>a{display:bloc
 .project-heading-link a{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid var(--line);border-radius:7px;color:var(--accent);font-size:12px;text-decoration:none;font-weight:600}
 @media(min-width:980px){#project-0 .proj-split,#project-1 .proj-split{align-items:stretch}#project-0 .proj-body,#project-1 .proj-body{justify-content:flex-start}#project-0 .gal,#project-1 .gal{justify-content:flex-start}}
 @media(max-width:760px){.project-heading-link{order:3}.project-heading-link a{padding:7px 10px}}
+@media screen and (min-width:980px){#project-2 .proj-split{align-items:stretch}}
+@media screen and (max-width:760px){#project-2 .gal-slide figcaption{min-height:2.6em}#project-2 .gallery-progress{margin-top:12px}}
+
 
 /* Combined introduction and concise project presentation */
 .hero{grid-template-columns:minmax(0,1fr) 320px;gap:44px}.photo{width:320px;height:320px}
@@ -562,7 +565,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
         </div></div>
         <div class="gallery-progress" aria-label="이미지 선택"></div>
       </div>
-      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>6인 팀에서 프로젝트 등록과 AI 견적 기능의 기획·디자인·개발 담당</li><li>견적 입력·결과 화면, 등록 예산 반영과 서버 계산 로직 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Node.js · Express</li><li>PostgreSQL · OpenAI API · Jest</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>QA에서 250만 원으로 계산된 항목 5개의 총액도 250만 원으로 표시</li><li>견적 결과가 프로젝트 등록 예산에 연결되어 계산 오류가 등록 정보에도 영향</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>AI는 필요한 기능·예상 기간·난도 추정에 활용</li><li>서버가 추정값을 검증하고, 작업 주 수·주당 기준 금액·난도 계수로 항목별 비용을 계산해 합산</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>같은 QA 응답을 재검증해 총액 1,250만 원 확인. 금액 산정·입력값 검증 Jest 테스트 20건 통과</li><li>계산 결과 검증 후 서비스 배포</li></ul></div></div><div class="row"><div class="k">소스 코드</div><div class="v"><ul class="project-points"><li><a href="https://github.com/modestmind/hi5_frontend" target="_blank" rel="noopener noreferrer">프론트엔드 GitHub</a> · <a href="https://github.com/modestmind/hi5_backend" target="_blank" rel="noopener noreferrer">백엔드 GitHub</a> (접근 권한 필요)</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
+      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>6인 팀에서 프로젝트 등록과 AI 견적 기능의 기획·디자인·개발 담당</li><li>견적 입력·결과 화면, 등록 예산 반영과 서버 계산 로직 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Node.js · Express</li><li>PostgreSQL · OpenAI API · Jest</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>QA에서 250만 원으로 계산된 항목 5개의 총액도 250만 원으로 표시</li><li>견적 결과가 프로젝트 등록 예산에 연결되어 계산 오류가 등록 정보에도 영향</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>AI는 필요한 기능·예상 기간·난도 추정에 활용</li><li>서버가 추정값을 검증하고, 작업 주 수·주당 기준 금액·난도 계수로 항목별 비용을 계산해 합산</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>같은 QA 응답을 재검증해 총액 1,250만 원 확인. 금액 산정·입력값 검증 Jest 테스트 20건 통과</li><li>계산 결과 검증 후 서비스 배포</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
       </div><!-- /track -->
     </div><!-- /carousel -->
 
