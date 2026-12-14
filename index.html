@@ -344,7 +344,7 @@
 header{background:linear-gradient(135deg,#f5f8ff 0%,#fff 68%);padding:78px 0 64px}
 header h1{font-size:clamp(30px,3.5vw,46px);line-height:1.35;letter-spacing:-1.5px;word-break:keep-all}
 .hero{grid-template-columns:minmax(0,1fr) 230px}.photo{width:220px;height:250px;border-radius:24px}
-.projbar{display:block;position:static}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+.projbar{display:block;position:static}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 .tabs button{white-space:normal;text-align:left;padding:16px 12px;border-radius:12px;min-width:0;line-height:1.45;display:flex;flex-direction:column;gap:6px}
 .tabs small{font-size:11px;font-weight:400}.tab-number{font-size:11px;opacity:.75}.tabs b{font-size:14px}.ctrl{justify-content:flex-end;margin:14px 0}
 .track{display:block!important;transform:none!important}.proj[hidden],.gal-slide[hidden]{display:none!important}.carousel{height:auto!important;overflow:visible}
@@ -427,15 +427,31 @@ nav .wrap>a{display:none;width:100%;padding:12px 0}nav.open .wrap>a{display:bloc
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px}.photo{width:180px;height:180px}.intro-principles{margin:18px 0 22px}}
 @media print{.photo{width:160px;height:160px}.hero{grid-template-columns:1fr 160px}}
 header .primary-link{margin:24px 0 0}
-/* Horizontal development flow */
-#how .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s;margin-top:28px}
-#how .step,#how .step:last-child{position:relative;margin:0;padding:66px 22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);min-width:0}
-#how .step::before{counter-increment:s;content:"0" counter(s);position:absolute;left:22px;top:20px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--accent);color:white;font-size:12px;font-weight:700}
-#how .step:not(:last-child)::after{content:"→";position:absolute;right:-23px;top:27px;width:22px;text-align:center;color:var(--accent);font-size:18px;font-weight:600}
-#how .step h4{font-size:16px;line-height:1.55;margin:0 0 14px}
-#how .step .copy-points{font-size:13px;padding-left:16px;line-height:1.8}
-@media(max-width:1050px) and (min-width:701px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}#how .step:nth-child(2)::after{display:none}}
-@media(max-width:700px){#how .steps{grid-template-columns:1fr;gap:22px}#how .step,#how .step:last-child{padding:22px 20px 22px 64px}#how .step::before{left:18px;top:22px}#how .step:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:auto;left:24px;height:22px}#how .step h4{margin-bottom:10px}}
+/* Working sequence, contributions and closing copy */
+#how .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s;padding:0;margin:0}
+#how .step{position:relative;padding:58px 18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);min-width:0}
+#how .step::before{counter-increment:s;content:"0" counter(s);position:absolute;left:18px;top:17px;width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:white;font-size:12px;font-weight:700}
+#how .step:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;width:20px;height:20px;display:grid;place-items:center;transform:translateY(-50%);color:var(--accent);font-size:16px;font-weight:650;line-height:1}
+#how .step h3{font-size:16px;line-height:1.5;margin:0 0 8px;word-break:keep-all;text-wrap:balance}
+#how .step p,.contributions dd,.closing-copy p{margin:0;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+#how .step p,.contributions dd{font-size:14px;line-height:1.75}
+#how .step p{text-wrap:pretty}
+.contributions{margin:0;border-top:1px solid var(--line)}
+.contributions>div{display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:24px;row-gap:5px;padding:17px 0;border-bottom:1px solid var(--line)}
+.contributions dt{font-size:16px;font-weight:700;line-height:1.55;word-break:keep-all}
+#end .closing-copy{max-width:680px}
+.closing-copy p{font-size:17px;line-height:1.75;text-wrap:pretty}
+.closing-copy p+p{margin-top:7px}
+@media(max-width:1050px) and (min-width:701px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}#how .step:not(:last-child)::after{display:none}}
+@media(max-width:700px){
+  #how .steps{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  #how .step{padding:14px 0 14px 42px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+  #how .step::before{left:0;top:13px}
+  #how .step:not(:last-child)::after{display:none}
+  #how .step h3{margin-bottom:5px}
+  .contributions>div{grid-template-columns:1fr;padding:13px 0}
+  .closing-copy p{font-size:16px}
+}
 /* Reveal each section once; content stays visible without JavaScript */
 section.reveal-ready>.wrap,section.reveal-ready>.wrap.wide{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1)}
 section.reveal-ready.reveal-visible>.wrap{opacity:1;transform:none}
@@ -466,7 +482,6 @@ nav .wrap>a:first-of-type{margin-top:10px}}
     <button class="menu-toggle" type="button" aria-expanded="false" aria-label="목차 열기">목차</button><a href="#intro">소개</a><a href="#work">핵심 프로젝트</a>
     <a href="#how">작업 방식</a>
     <a href="#ability">역량</a>
-    <a href="#more">그 외 프로젝트</a>
     <a href="#end">마무리</a>
   </div>
 </nav>
@@ -479,7 +494,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
         <h1>사용자의 불편을 해결하고,<br><em>믿고 이용할 수 있는 서비스를 만듭니다.</em></h1>
         
         
-        <p class="lead">소프트웨어와 AI로 일상과 업무를 개선하는 개발자 이호섭입니다.</p><div class="intro-principles"><h2>개발 가치관과 경험</h2><ul class="copy-points"><li>웹 화면·서버 구현부터 AI 연동, 서비스 출시·납품까지 경험</li><li>사용자의 수고를 줄이고, 결과를 신뢰할 수 있게 만드는 개발 지향</li><li>계산 오류·기기별 인식 문제 해결을 바탕으로 실제 이용 과정까지 검증</li></ul></div><div class="contact">
+        <p class="lead">소프트웨어와 AI로 일상과 업무를 개선하는 개발자 이호섭입니다.</p><div class="intro-principles"><h2>개발 가치관과 경험</h2><ul class="copy-points"><li>웹·Android 화면 개발, 서버 API 구현과 AI 연동 경험</li><li>사용자의 수고를 줄이고, 결과를 신뢰할 수 있게 만드는 개발 지향</li><li>견적 계산 오류와 외부 API 장애 상황을 실제 이용 흐름에서 검증</li></ul></div><div class="contact">
           <a href="mailto:lhs2257@gmail.com"><b>이메일</b>lhs2257@gmail.com</a>
           <a href="https://github.com/lhs2257" target="_blank" rel="noopener noreferrer"><b>GitHub</b>github.com/lhs2257</a>
           <span><b>학력</b>세종대학교 전자정보통신공학과 졸업예정 · 2027년 2월</span>
@@ -495,16 +510,12 @@ nav .wrap>a:first-of-type{margin-top:10px}}
 <section id="work">
   <div class="wrap wide">
     <div class="rise stag">SELECTED WORK</div>
-    <h2>핵심 프로젝트
-      <span class="sub">공공 API 장애에 대비한 관광 앱과 견적 오류를 검증한 외주 매칭 플랫폼을 먼저 소개합니다.</span>
-    </h2>
+    <h2>핵심 프로젝트</h2>
 
     <div class="projbar">
       <div class="tabs" id="tabs" role="tablist" aria-label="핵심 프로젝트 선택">
         <button type="button" role="tab" id="tab-3" aria-controls="project-3" aria-selected="true"><span class="tab-number">01</span><b>관광정보 Android 앱</b><small>팀 개발 · 외부 API 장애 대비</small></button>
         <button type="button" role="tab" id="tab-2" aria-controls="project-2" aria-selected="false"><span class="tab-number">02</span><b>외주 매칭·AI 견적</b><small>팀 개발 · 계산 검증</small></button>
-        <button type="button" role="tab" id="tab-0" aria-controls="project-0" aria-selected="false"><span class="tab-number">03</span><b>채용 서류 검토</b><small>실제 납품 · 업무 자동화</small></button>
-        <button type="button" role="tab" id="tab-1" aria-controls="project-1" aria-selected="false"><span class="tab-number">04</span><b>디지털 명함</b><small>단독 출시 · 오류 해결</small></button>
       </div>
       </div>
 
@@ -559,46 +570,6 @@ nav .wrap>a:first-of-type{margin-top:10px}}
         <div class="gallery-progress" aria-label="이미지 선택"></div>
       </div>
       <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>6인 팀에서 프로젝트 등록과 AI 견적 기능의 기획·디자인·개발 담당</li><li>견적 입력·결과 화면, 등록 예산 반영과 서버 계산 로직 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Node.js · Express</li><li>PostgreSQL · OpenAI API · Jest</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>QA에서 250만 원으로 계산된 항목 5개의 총액도 250만 원으로 표시</li><li>견적 결과가 프로젝트 등록 예산에 연결되어 계산 오류가 등록 정보에도 영향</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>AI는 필요한 기능·예상 기간·난도 추정에 활용</li><li>서버가 추정값을 검증하고, 작업 주 수·주당 기준 금액·난도 계수로 항목별 비용을 계산해 합산</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>같은 QA 응답을 재검증해 총액 1,250만 원 확인. 금액 산정·입력값 검증 Jest 테스트 20건 통과</li><li>계산 결과 검증 후 서비스 배포</li></ul></div></div><div class="row"><div class="k">소스 코드</div><div class="v"><ul class="project-points"><li><a href="https://github.com/modestmind/hi5_frontend" target="_blank" rel="noopener noreferrer">프론트엔드 GitHub</a> · <a href="https://github.com/modestmind/hi5_backend" target="_blank" rel="noopener noreferrer">백엔드 GitHub</a> (접근 권한 필요)</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
-      <article class="rise proj" id="project-0" role="tabpanel" aria-labelledby="tab-0">
-      <div class="proj-head">
-        <div class="proj-top">
-          <span class="badge">외주 납품 · 5인 팀 프로젝트</span>
-          <h3>AI 기반 채용 서류 검토 지원 프로그램</h3>
-          <span class="period">2026.01 ~ 2026.03</span>
-        </div>
-        <p>공공기관 채용 서류의 블라인드 위반·불성실 작성 의심 항목 탐지 및 담당자 검토 지원</p>
-      </div>
-      <div class="proj-split">
-      <div class="gal" data-gal>
-        <div class="gal-view"><div class="gal-track">
-          <figure class="gal-slide"><img src="unified/assets/691952b4a58ed1e0.png" alt="채용 서류 검증 결과"><figcaption>항목별 탐지 결과 확인 및 Excel 다운로드</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/dbfca0ca0860d01f.png" alt="채용 공고 관리"><figcaption>기관·공고별 서류 검토 업무 관리</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/315b76f0c9ad0d74.png" alt="검증 지침 설정"><figcaption>공고별 검증 지침 10종과 대상 문서 확인</figcaption></figure>
-        </div></div>
-        <div class="gallery-progress" aria-label="이미지 선택"></div>
-      </div>
-      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>5인 팀에서 Gemini Flash API 연동과 검증 지침 관리 담당</li><li>자기소개서 일괄 처리 및 Excel 결과 생성 기능 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>React · TypeScript · Supabase · Gemini Flash</li></ul></div></div><div class="row"><div class="k">설계 과제</div><div class="v"><ul class="project-points"><li>공고·기관마다 다른 블라인드 위반 및 불성실 작성 기준 반영</li><li>담당자가 AI 탐지 근거를 확인하고 최종 판단할 수 있는 처리 방식 필요</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>검증 지침 10종의 활성화 여부와 내용을 관리하는 기능 구현</li><li>AI는 의심 문장과 근거를 제시하고, 최종 판단은 담당자가 수행하도록 역할 구분</li></ul></div></div><div class="row"><div class="k">결과</div><div class="v"><ul class="project-points"><li>채용 대행사에 납품되어 채용 공고의 서류 검토에 사용</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
-      <article class="rise proj" id="project-1" role="tabpanel" aria-labelledby="tab-1">
-      <div class="proj-head">
-        <div class="proj-top">
-          <span class="badge">운영 중</span>
-          <h3>디지털 명함 서비스 개발·출시</h3>
-          <div class="project-heading-link"><a href="https://github.com/lhs2257/appintoss-cardy" target="_blank" rel="noopener noreferrer">GitHub 코드 보기 ↗</a></div><span class="period">2026.06 ~</span>
-        </div>
-        <p>명함 촬영으로 이름·회사·연락처를 추출·보관하는 토스 미니앱</p>
-      </div>
-      <div class="proj-split">
-      <div class="gal" data-gal>
-        <div class="gal-view"><div class="gal-track">
-          <figure class="gal-slide"><img src="unified/assets/82f12cca01b1996c.jpg" alt="명함 추가"><figcaption>촬영·갤러리 선택·QR 코드 스캔을 통한 명함 추가</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/0c00798ebdd7b56f.jpg" alt="꼭짓점 지정"><figcaption>자동 경계 검출 실패 시 네 꼭짓점 직접 지정</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/d43d2f5335794045.jpg" alt="보관된 명함"><figcaption>저장한 명함 조회 및 이름·회사·직책 검색</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/294db291e6812e34.jpg" alt="내 명함 QR"><figcaption>내 명함 QR 코드 공유</figcaption></figure>
-          <figure class="gal-slide"><img src="unified/assets/8422c5f89b44dbd9.jpg" alt="토스 대시보드"><figcaption>배포 첫 달 이용자 66명</figcaption></figure>
-        </div></div>
-        <div class="gallery-progress" aria-label="이미지 선택"></div>
-      </div>
-      <div class="proj-body"><div class="row"><div class="k">담당 역할</div><div class="v"><ul class="project-points"><li>기획·디자인부터 개발·테스트·배포까지 단독 수행</li><li>명함 정보 추출, 이미지 전처리와 보관 기능 구현</li></ul></div></div><div class="row"><div class="k">기술 스택</div><div class="v"><ul class="project-points"><li>Python · FastAPI · GPT-4o-mini</li><li>Docker · Railway로 서버 배포</li></ul></div></div><div class="row"><div class="k">문제</div><div class="v"><ul class="project-points"><li>iOS 이미지 방향 정보 유실과 경계 검출 실패로 명함 인식 오류 발생</li></ul></div></div><div class="row"><div class="k">판단과 구현</div><div class="v"><ul class="project-points"><li>방향 보정을 경계 검출보다 먼저 수행하도록 처리 순서 변경</li><li>자동 경계 검출 실패 시 네 꼭짓점을 직접 지정하는 방식 제공</li><li>이미지 보정 실패 시 원본으로 인식을 이어가는 대체 경로 구현</li></ul></div></div><div class="row"><div class="k">검증·결과</div><div class="v"><ul class="project-points"><li>iOS·안드로이드에서 동작 확인 후 토스 미니앱 출시</li><li>배포 첫 달 66명 이용</li></ul></div></div></div></div><div class="project-return"><a href="#work">프로젝트 목록으로 ↑</a></div></article>
       </div><!-- /track -->
     </div><!-- /carousel -->
 
@@ -607,16 +578,64 @@ nav .wrap>a:first-of-type{margin-top:10px}}
 </section>
 
 <!-- ============ 작업 방식 ============ -->
-<section id="how"><div class="wrap"><div class="stag">HOW I WORK</div><h2>개발 및 검증 방식</h2><ul class="copy-points"><li>Claude Code·Codex를 구현, 오류 수정과 코드 검토에 활용</li><li>생성된 코드의 처리 과정과 실제 동작은 직접 확인</li></ul><div class="steps"><div class="step"><h4>사용 목적과 업무 기준 파악</h4><ul class="copy-points"><li>사용자의 작업과 입력 조건, 업무 규칙 확인</li><li>구현할 기능과 완료 기준 구체화</li></ul></div><div class="step"><h4>화면·서버·AI의 역할 설계</h4><ul class="copy-points"><li>사용자 입력, 결과 표시와 데이터 저장 흐름 설계</li><li>AI의 해석·추정과 코드의 계산·검증 역할 구분</li></ul></div><div class="step"><h4>데이터와 처리 결과 검증</h4><ul class="copy-points"><li>로그로 오류 발생 단계를 좁히고 SQL·테스트로 결과 확인</li><li>수정 후 동일한 조건에서 재검증</li></ul></div><div class="step"><h4>실패 상황 대응과 서비스 개선</h4><ul class="copy-points"><li>자동 처리 실패 시 작업을 이어갈 대체 경로 마련</li><li>기기별 동작과 실제 이용 과정을 확인하며 기능 개선</li></ul></div></div></div></section>
+<section id="how">
+  <div class="wrap">
+    <div class="stag">HOW I WORK</div>
+    <h2>기능을 개발하고 검증하는 과정</h2>
+    <ol class="steps">
+      <li class="step">
+        <h3>사용 흐름 파악</h3>
+        <p>사용자가 하려는 일과 진행을 막는 지점을 찾고, 기능이 어떻게 동작해야 하는지 정리합니다.</p>
+      </li>
+      <li class="step">
+        <h3>역할과 예외 설계</h3>
+        <p>화면·서버·AI가 맡을 일을 정하고, 외부 API가 응답하지 않을 때의 동작도 설계합니다.</p>
+      </li>
+      <li class="step">
+        <h3>AI와 함께 구현</h3>
+        <p>Claude Code와 Codex를 활용해 구현하고, 변경된 코드와 실제 화면 동작을 직접 확인합니다.</p>
+      </li>
+      <li class="step">
+        <h3>재현과 검증</h3>
+        <p>문제가 된 입력과 조건을 다시 만들어 확인하고, 같은 오류를 점검할 수 있도록 테스트를 남깁니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
 <!-- ============ 역량 ============ -->
-<section id="ability"><div class="wrap"><div class="stag">WHAT I BRING</div><h2>기여할 수 있는 역량</h2><div class="ability-grid"><article class="ability-item"><span class="eyebrow">01</span><h3>웹 기능 구현</h3><ul class="copy-points"><li>외주 매칭 플랫폼의 입력 화면·서버 계산·데이터 저장 구현</li><li>화면 요구사항과 서버 처리 조건을 함께 고려한 기능 개발</li></ul></article><article class="ability-item"><span class="eyebrow">02</span><h3>AI를 활용한 업무 개선</h3><ul class="copy-points"><li>채용 검토 기준을 AI 분석에 반영하고 이력서 검색을 질문 생성에 연결</li><li>사용 목적에 맞는 정보와 처리 흐름 설계</li></ul></article><article class="ability-item"><span class="eyebrow">03</span><h3>서비스 검증과 운영 개선</h3><ul class="copy-points"><li>명함 인식 오류 해결과 근태 기록의 오류·누락 검증</li><li>이용 환경과 업무 기준을 확인해 수정 후 결과 검증</li></ul></article></div></div></section>
-
-<!-- ============ 그 외 ============ -->
-<section id="more"><div class="wrap"><div class="stag">OTHER WORK</div><h2>그 외 프로젝트</h2><div class="featured-grid"><article class="extra-card" id="interview"><h3>이력서 검색 기반 AI 면접 연습</h3><ul class="copy-points"><li>이력서 분할·임베딩·벡터 검색을 질문 생성에 연결한 RAG 구현</li><li>음성 답변과 후속 질문이 이어지는 서비스로 완성해 해커톤 출품</li></ul><span class="mini-meta">Next.js · LangChain · OpenAI API · Whisper · 2026.01 ~ 02</span></article><article class="extra-card" id="attendance"><h3>사내 근태 관리 시스템</h3><ul class="copy-points"><li>임직원 9명이 사용하는 2인 개발 프로젝트에서 출퇴근·연차 관리 기능 담당</li><li>정책 적용 시점에 따라 판정 로직을 수정하고, SQL로 기록의 오류·누락 검증</li></ul><span class="mini-meta">Next.js · TypeScript · Supabase · PostgreSQL · 2025.11 ~ 2026.03</span></article><article class="extra-card"><h3>콘텐츠 수집·AI 대본 생성 도구</h3><ul class="copy-points"><li>다섯 출처의 콘텐츠 소재 수집</li><li>AI 번역·대본 생성·업로드 예약을 연결해 채널 운영에 활용</li></ul><span class="mini-meta">Python · 2026.04 ~ 05</span></article></div><div class="more-motion-head"><p>추가 개발 경험</p><button class="motion-toggle" type="button" aria-pressed="false" aria-label="자동 이동 일시정지" title="일시정지"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button></div><div class="marquee" tabindex="0" aria-label="추가 개발 경험. 마우스를 올리거나 선택하면 자동 이동이 멈춥니다."><div class="marquee-track"><div class="marquee-group"><article class="mini-card"><h3>아동 그림 기반 심리검사 앱</h3><ul class="copy-points"><li>팀원들과 객체 탐지 모델 학습 분담</li><li>분석 결과 확인을 위한 앱 개발과 서버 연동 담당</li></ul><span class="mini-meta">Flutter · YOLOv8 · 캡스톤 · 2025.09 ~ 12</span></article><article class="mini-card"><h3>위스키 테이스팅 노트 공유 서비스</h3><ul class="copy-points"><li>화면·서버·DB 연동</li><li>인증 기능 구현 및 서비스 배포</li></ul><span class="mini-meta">React · Node.js · 2026.04 ~ 06</span></article><article class="mini-card"><h3>영단어 게임 · 간편 정산 앱</h3><ul class="copy-points"><li>개인 개발 챌린지 참여</li><li>영단어 게임·총무용 정산 앱 개발 및 배포</li></ul><span class="mini-meta">개인 개발 챌린지 · 2026.03 ~ 06</span></article><article class="mini-card"><h3>숏폼 소개 상품 모음 웹</h3><ul class="copy-points"><li>수집한 상품 정보를 조회하는 반응형 웹 구현</li></ul><span class="mini-meta">Next.js · 2026</span></article><article class="mini-card"><h3>기업 웹사이트 개선 기획·디자인</h3><ul class="copy-points"><li>4인 팀장으로 웹사이트 개선안 기획·디자인</li><li>개선안 발표</li></ul><span class="mini-meta">Figma · 코드잇 실무 프로젝트 · 2026</span></article><article class="mini-card"><h3>병사 휴가 관리 시스템</h3><ul class="copy-points"><li>프로그램 설치 제한 환경에서 Excel 매크로 활용</li><li>잔여 휴가 계산 자동화 및 전 부대원 사용</li></ul><span class="mini-meta">Excel Macro · 2021 ~ 2022 (군 복무 중)</span></article></div></div></div></div></section>
+<section id="ability">
+  <div class="wrap">
+    <div class="stag">WHAT I BRING</div>
+    <h2>기여할 수 있는 역량</h2>
+    <dl class="contributions">
+      <div>
+        <dt>웹·Android 기능 구현</dt>
+        <dd>사용자 입력에서 화면에 결과가 표시될 때까지의 흐름을 설계하고, 서버나 외부 API에 연결합니다.</dd>
+      </div>
+      <div>
+        <dt>AI 응답 검증과 서버 계산</dt>
+        <dd>AI에 맡길 판단과 서버가 처리할 계산을 구분하고, 사용자에게 전달되는 값이 정해진 규칙에 맞는지 확인합니다.</dd>
+      </div>
+      <div>
+        <dt>장애 대응과 재발 방지</dt>
+        <dd>외부 API에 장애가 생겼을 때도 유지할 기능을 정하고, 실제 오류를 재현할 수 있는 테스트를 남깁니다.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
 
 <!-- ============ 마무리 ============ -->
-<section id="end"><div class="wrap"><div class="stag">CLOSING</div><h2>마무리</h2><div class="close"><p>사용자의 불편을 이해하고, 믿고 이용할 수 있는 서비스로 완성하는 개발자 이호섭입니다.</p><ul class="copy-points"><li>사용 목적에 맞는 기능 구현과 결과 검증</li><li>새로운 기술의 실제 적용과 지속적인 서비스 개선</li></ul></div></div></section>
+<section id="end">
+  <div class="wrap">
+    <div class="stag">CLOSING</div>
+    <h2>마무리</h2>
+    <div class="closing-copy">
+      <p>문제가 생기면 사용자가 어느 단계에서 막히는지부터 확인합니다.</p>
+      <p>수정한 기능을 실제 사용 조건에서 검증하고, 팀이 다시 확인할 수 있도록 그 과정을 남기겠습니다.</p>
+    </div>
+  </div>
+</section>
 
 <div id="lb"><button class="x" aria-label="닫기">✕</button><img alt=""></div>
 
@@ -627,7 +646,7 @@ nav .wrap>a:first-of-type{margin-top:10px}}
 <script>(()=>{
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const panels=[...document.querySelectorAll('#track>.proj')],tabs=[...document.querySelectorAll('#tabs button')];
-let current=0,printing=false;const slugs=['chaining','estimate','recruitment','cardy'];
+let current=0,printing=false;const slugs=['chaining','estimate'];
 function go(n,update=true){current=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>{p.hidden=i!==current;p.inert=i!==current});tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===current);t.tabIndex=i===current?0:-1});if(update)history.replaceState(null,'','#'+slugs[current])}
 tabs.forEach((t,i)=>{t.onclick=()=>go(i);t.onkeydown=e=>{let n=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();go(n);tabs[n].focus()}});
 function fromHash(){let n=slugs.indexOf(location.hash.slice(1));if(n>=0){go(n,false);document.querySelector('#work').scrollIntoView()}else go(current,false)}fromHash();window.addEventListener('hashchange',fromHash);
@@ -644,8 +663,6 @@ setInterval(()=>{if(!paused()&&!g.closest('.proj').hidden)show(j+1)},5500);show(
 const lb=document.querySelector('#lb'),img=lb.querySelector('img'),close=lb.querySelector('button');let trigger=null;lb.setAttribute('role','dialog');lb.setAttribute('aria-label','프로젝트 이미지 확대');lb.setAttribute('aria-modal','true');
 function hide(){lb.classList.remove('on');if(trigger)trigger.focus()}close.onclick=hide;lb.onclick=e=>{if(e.target===lb)hide()};document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(lb.classList.contains('on')&&e.key==='Tab'){e.preventDefault();close.focus()}});
 document.querySelectorAll('.gal-slide img').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',el.alt+' 확대');const open=()=>{trigger=el;img.src=el.src;img.alt=el.alt;lb.classList.add('on');close.focus()};el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
-const marquee=document.querySelector('.marquee'),group=marquee.querySelector('.marquee-group'),copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));copy.inert=true;marquee.querySelector('.marquee-track').appendChild(copy);
-const toggle=document.querySelector('.motion-toggle');toggle.onclick=()=>{const stop=marquee.classList.toggle('paused');toggle.setAttribute('aria-pressed',stop);toggle.innerHTML=stop?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';toggle.setAttribute('aria-label',stop?'자동 이동 재생':'자동 이동 일시정지');toggle.title=stop?'재생':'일시정지'};
 const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('nav');menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'목차 닫기':'목차 열기')};nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 window.addEventListener('beforeprint',()=>{printing=true;panels.forEach(p=>p.inert=false)});window.addEventListener('afterprint',()=>{printing=false;go(current,false)});
 })();</script>
