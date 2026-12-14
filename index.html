@@ -416,6 +416,10 @@ nav .wrap>a{display:none;width:100%;padding:12px 0}nav.open .wrap>a{display:bloc
 .copy-points li{margin-bottom:7px}.copy-points li:last-child{margin-bottom:0}
 #how>.wrap>.copy-points{margin-bottom:24px}.step .copy-points{margin-top:8px}
 .extra-card .copy-points,.mini-card .copy-points{font-size:13px}.ability-item .copy-points{font-size:14px}
+#project-3 .tour-demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
+#project-3 .tour-demo figure{display:grid;justify-items:center;gap:6px;margin:0;text-align:center}
+#project-3 .tour-demo img{display:block;width:100%;max-width:145px;height:auto;border:1px solid var(--line);border-radius:10px}
+#project-3 .tour-demo figcaption{font-size:12px;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
 #project-3 .flow-panel{height:auto;align-self:stretch;padding:24px}
 #project-3 .flow-panel .stag{margin-bottom:10px;font-size:11px}
 #project-3 .flow-panel h4{font-size:20px;line-height:1.4;margin-bottom:16px}
@@ -533,6 +537,10 @@ nav .wrap>a:first-of-type{margin-top:10px}}
         </div>
         <div class="proj-split">
           <div class="flow-panel">
+            <div class="tour-demo" aria-label="체이닝 관광지 추천 피드 화면">
+              <figure><img src="unified/assets/chaining-feed-ko.webp" width="240" height="426" loading="lazy" alt="사진과 지명이 포함된 한국어 관광지 추천 카드 두 장"><figcaption>한국어 관광지 피드</figcaption></figure>
+              <figure><img src="unified/assets/chaining-feed-en.webp" width="240" height="426" loading="lazy" alt="사진과 영어 관광지 정보가 담긴 추천 카드 두 장"><figcaption>영어 관광지 피드</figcaption></figure>
+            </div>
             <h4>앱이 여행 지역 목록을 불러오는 방식</h4>
             <ol>
               <li><strong>기기의 Room DB 조회</strong><span>저장된 지역명과 지역 코드를 먼저 확인</span></li>
